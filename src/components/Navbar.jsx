@@ -7,13 +7,18 @@ export default function Navbar() {
 
   const closeMenu = () => setMenuOpen(false);
 
+  const handleLogoClick = () => {
+    closeMenu();
+    window.dispatchEvent(new CustomEvent('nailsbymayuri:logo-effect'));
+  };
+
   return (
     <header className="site-header">
       <a href="#main-content" className="skip-link visually-hidden">
         Skip to main content
       </a>
       <div className="container header-inner">
-        <Link to="/" className="brand-logo" onClick={closeMenu}>
+        <Link to="/" className="brand-logo" onClick={handleLogoClick}>
           <img
             src="images/brand-logo.png"
             alt="Nails by Mayuri logo"

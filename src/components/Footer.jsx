@@ -6,7 +6,12 @@ export default function Footer() {
       <div className="container">
         <div className="footer-grid">
           <div>
-            <div className="brand-logo" style={{ marginBottom: '0.75rem' }}>
+            <Link
+              to="/"
+              className="brand-logo"
+              style={{ marginBottom: '0.75rem' }}
+              onClick={() => window.dispatchEvent(new CustomEvent('nailsbymayuri:logo-effect'))}
+            >
               <img
                 src="images/brand-logo.png"
                 alt="Nails by Mayuri logo"
@@ -15,7 +20,7 @@ export default function Footer() {
                 height="42"
               />
               <span style={{ color: '#720d00ff', fontWeight: 'bold', fontFamily: "crusive", }}>Nails by Mayuri</span>
-            </div>
+            </Link>
             <p style={{ color: 'var(--text-muted)', maxWidth: '38ch', margin: 0 }}>
               A calm, sunlit nail studio dedicated to breathable Japanese gel, editorial nail art, and unhurried self-care.
             </p>
