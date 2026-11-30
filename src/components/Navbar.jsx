@@ -14,7 +14,13 @@ export default function Navbar() {
       </a>
       <div className="container header-inner">
         <Link to="/" className="brand-logo" onClick={closeMenu}>
-          <span className="brand-dot" aria-hidden="true" />
+          <img
+            src="images/brand-logo.jpg"
+            alt="Nails by Mayuri logo"
+            className="brand-logo__img"
+            width="42"
+            height="42"
+          />
           <span style={{ color: '#720d00ff', fontWeight: 'bold', fontFamily: "crusive", }}>Nails by Mayuri</span>
         </Link>
 

@@ -7,7 +7,13 @@ export default function Footer() {
         <div className="footer-grid">
           <div>
             <div className="brand-logo" style={{ marginBottom: '0.75rem' }}>
-              <span className="brand-dot" aria-hidden="true" />
+              <img
+                src="images/brand-logo.jpg"
+                alt="Nails by Mayuri logo"
+                className="brand-logo__img"
+                width="42"
+                height="42"
+              />
               <span style={{ color: '#720d00ff', fontWeight: 'bold', fontFamily: "crusive", }}>Nails by Mayuri</span>
             </div>
             <p style={{ color: 'var(--text-muted)', maxWidth: '38ch', margin: 0 }}>
