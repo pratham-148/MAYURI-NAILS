@@ -146,7 +146,7 @@ h4 {
   box-shadow: 0 4px 14px rgba(201, 138, 130, 0.35);
 }
 
-/* Logo Click After-Effect Overlay */
+/* Logo Click After-Effect Overlay (Editorial 3D Signature Reveal) */
 .logo-effect-overlay {
   position: fixed;
   inset: 0;
@@ -154,75 +154,247 @@ h4 {
   display: grid;
   place-items: center;
   pointer-events: none;
-  background: radial-gradient(circle at center, rgba(250, 247, 244, 0.72) 0%, rgba(250, 247, 244, 0) 68%);
+  background: radial-gradient(
+    circle at center,
+    rgba(250, 247, 244, 0.88) 0%,
+    rgba(246, 235, 233, 0.55) 38%,
+    rgba(250, 247, 244, 0) 75%
+  );
+  backdrop-filter: blur(6px);
 }
 
 .logo-effect-stage {
   position: relative;
   display: grid;
   place-items: center;
+  perspective: 1200px;
+}
+
+.logo-effect-halo {
+  position: absolute;
+  width: 196px;
+  height: 196px;
+  border-radius: 50%;
+  border: 1.5px dashed rgba(201, 138, 130, 0.65);
+  box-shadow: 0 0 36px rgba(201, 138, 130, 0.25);
+  opacity: 0;
 }
 
 .logo-effect-ring {
   position: absolute;
-  width: 150px;
-  height: 150px;
+  width: 156px;
+  height: 156px;
   border-radius: 50%;
   border: 2px solid var(--accent-rose);
   opacity: 0;
 }
 
-.logo-effect-emblem {
-  width: 132px;
-  height: 132px;
+.logo-effect-emblem-wrap {
+  position: relative;
+  width: 152px;
+  height: 152px;
   border-radius: 50%;
-  object-fit: cover;
+  overflow: hidden;
   border: 3px solid #ffffff;
-  box-shadow: 0 18px 44px rgba(179, 113, 104, 0.36);
+  box-shadow:
+    0 22px 54px rgba(114, 13, 0, 0.24),
+    0 0 0 8px rgba(246, 235, 233, 0.85);
+}
+
+.logo-effect-emblem {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.logo-effect-sheen {
+  position: absolute;
+  inset: -40%;
+  background: linear-gradient(
+    115deg,
+    transparent 35%,
+    rgba(255, 255, 255, 0.78) 50%,
+    transparent 65%
+  );
+  transform: translateX(-120%) rotate(12deg);
+}
+
+.logo-effect-spark {
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #ffffff 10%, var(--accent-rose) 65%, transparent 100%);
+  box-shadow: 0 0 12px rgba(201, 138, 130, 0.85);
+  opacity: 0;
+}
+
+.logo-effect-caption {
+  position: absolute;
+  top: calc(100% + 1.35rem);
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+}
+
+.logo-effect-caption strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 3.2vw, 2.25rem);
+  font-style: italic;
+  color: #720d00;
+  letter-spacing: 0.02em;
+}
+
+.logo-effect-caption span {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-muted);
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  @keyframes logoEmblemAfterEffect {
-    0% {
-      opacity: 0;
-      transform: scale(0.45) rotate(-18deg);
-    }
-    28% {
+  @keyframes logoOverlayFade {
+    0%, 76% {
       opacity: 1;
-      transform: scale(1.08) rotate(4deg);
-    }
-    55% {
-      opacity: 1;
-      transform: scale(1) rotate(0deg);
     }
     100% {
       opacity: 0;
-      transform: scale(1.18) translateY(-10px);
+    }
+  }
+
+  @keyframes logo3dFlipIn {
+    0% {
+      opacity: 0;
+      transform: perspective(1200px) rotateY(-190deg) scale(0.32);
+    }
+    34% {
+      opacity: 1;
+      transform: perspective(1200px) rotateY(14deg) scale(1.08);
+    }
+    52% {
+      opacity: 1;
+      transform: perspective(1200px) rotateY(0deg) scale(1);
+    }
+    82% {
+      opacity: 1;
+      transform: perspective(1200px) rotateY(0deg) scale(1.03);
+    }
+    100% {
+      opacity: 0;
+      transform: perspective(1200px) rotateY(22deg) scale(1.16) translateY(-12px);
+    }
+  }
+
+  @keyframes logoSheenSweep {
+    0%, 28% {
+      transform: translateX(-130%) rotate(12deg);
+    }
+    64%, 100% {
+      transform: translateX(130%) rotate(12deg);
+    }
+  }
+
+  @keyframes logoHaloOrbit {
+    0% {
+      opacity: 0;
+      transform: scale(0.55) rotate(0deg);
+    }
+    25% {
+      opacity: 1;
+      transform: scale(1) rotate(65deg);
+    }
+    80% {
+      opacity: 0.9;
+      transform: scale(1.06) rotate(200deg);
+    }
+    100% {
+      opacity: 0;
+      transform: scale(1.25) rotate(260deg);
     }
   }
 
   @keyframes logoRingPulse {
     0% {
-      opacity: 0.75;
-      transform: scale(0.6);
+      opacity: 0.85;
+      transform: scale(0.65);
     }
     100% {
       opacity: 0;
-      transform: scale(2.35);
+      transform: scale(2.75);
     }
   }
 
-  .logo-effect-emblem {
-    animation: logoEmblemAfterEffect 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  @keyframes logoSparkBurst {
+    0% {
+      opacity: 0;
+      transform: translate(0, 0) scale(0.3);
+    }
+    25% {
+      opacity: 1;
+      transform: translate(calc(var(--tx) * 0.45), calc(var(--ty) * 0.45)) scale(1.2);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(var(--tx), var(--ty)) scale(0.2);
+    }
+  }
+
+  @keyframes logoCaptionRise {
+    0%, 18% {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    40%, 78% {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    100% {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+  }
+
+  .logo-effect-overlay {
+    animation: logoOverlayFade 1.85s ease forwards;
+  }
+
+  .logo-effect-emblem-wrap {
+    animation: logo3dFlipIn 1.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  }
+
+  .logo-effect-sheen {
+    animation: logoSheenSweep 1.5s ease-in-out forwards;
+  }
+
+  .logo-effect-halo {
+    animation: logoHaloOrbit 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   .logo-effect-ring {
-    animation: logoRingPulse 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    animation: logoRingPulse 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 
   .logo-effect-ring--delay {
-    animation-delay: 0.18s;
+    animation-delay: 0.16s;
     border-color: var(--accent-sage);
+  }
+
+  .logo-effect-ring--gold {
+    animation-delay: 0.32s;
+    border-color: #d7b98e;
+  }
+
+  .logo-effect-spark {
+    animation: logoSparkBurst 1.35s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards;
+  }
+
+  .logo-effect-caption {
+    animation: logoCaptionRise 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
   }
 }
 
