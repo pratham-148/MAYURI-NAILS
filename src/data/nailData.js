@@ -538,7 +538,7 @@ export const ARTISTS = [
     role: 'Founder & Nail Artist',
     experience: '7+ Years Experience',
     specialty: 'Bespoke Nail Art, Micro-French, Glazed Pearl & Botanicals',
-    bio: 'Mayuri personally handles every appointment at Lumière Nail Atelier, bringing years of experience in gentle Japanese soft-gel care, fine hand-painted nail art, and calm, unhurried studio sessions tailored to each guest.',
+    bio: 'Mayuri personally handles every appointment at NailsByMayuri, bringing years of experience in gentle Japanese soft-gel care, fine hand-painted nail art, and calm, unhurried studio sessions tailored to each guest.',
   },
 ];
 
