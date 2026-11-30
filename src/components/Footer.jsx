@@ -8,9 +8,9 @@ export default function Footer() {
           <div>
             <div className="brand-logo" style={{ marginBottom: '0.75rem' }}>
               <img
-                src="images/brand-logo.jpg"
+                src="images/brand-logo.png"
                 alt="Nails by Mayuri logo"
-                className="brand-logo__img"
+                className="brand-logo-img"
                 width="42"
                 height="42"
               />

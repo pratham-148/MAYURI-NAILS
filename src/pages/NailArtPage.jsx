@@ -141,13 +141,8 @@ export default function NailArtPage() {
 
   return (
     <section className="gallery-fullpage" aria-label="Full-page 360 degree nail art gallery">
-      <img
-        src="images/brand-logo.jpg"
-        alt=""
-        aria-hidden="true"
-        className="gallery-bg-logo"
-      />
       <h1 className="visually-hidden">360° Nail Art Gallery</h1>
+      <img src="images/brand-logo.png" alt="" className="gallery-bg-logo" aria-hidden="true" />
 
       <div className="gallery-floating-bar" style={{ width: 'auto', minWidth: 'min(320px, calc(100% - 2rem))' }}>
         <search style={{ width: '100%' }}>
