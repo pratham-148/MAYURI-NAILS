@@ -30,7 +30,7 @@ const CALM_MOODS = [
     name: 'Lavender Chrome',
     note: 'Soft lilac iridescent daylight glaze',
     swatch: '#d39dffff',
-    designId: 'look-04',
+    designId: 'look-05',
   },
 ];
 

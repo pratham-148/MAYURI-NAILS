@@ -33,17 +33,6 @@ export const NAIL_ART_LOOKS = [
     shades: ['#EFEAE2', '#8FA395', '#D9C39E'],
   },
   {
-    id: 'look-04',
-    title: 'Lavender Mist Chrome',
-    category: 'Chrome & Aura',
-    duration: '65 min',
-    price: 74,
-    image: 'images/look-04.png',
-    alt: 'Custom nail art look 4 from studio collection',
-    description: 'Iridescent velvet chrome that shifts gently in natural daylight.',
-    shades: ['#E7E1EC', '#D6CCE0', '#F8F6FA'],
-  },
-  {
     id: 'look-05',
     title: 'Chamomile Aura Blush',
     category: 'Chrome & Aura',
