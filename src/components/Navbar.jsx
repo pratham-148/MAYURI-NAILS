@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
-import { Menu, X, Calendar, Home, Sparkles, Palette } from 'lucide-react';
+import { Menu, X, Calendar } from 'lucide-react';
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -80,25 +80,6 @@ export default function Navbar() {
           </button>
         </div>
       </div>
-
-      <nav className="mobile-bottom-nav" aria-label="Mobile quick navigation">
-        <NavLink to="/" end className="mobile-bottom-link" onClick={closeMenu}>
-          <Home size={18} aria-hidden="true" />
-          <span>Home</span>
-        </NavLink>
-        <NavLink to="/nail-art" className="mobile-bottom-link" onClick={closeMenu}>
-          <Palette size={18} aria-hidden="true" />
-          <span>Gallery</span>
-        </NavLink>
-        <NavLink to="/services" className="mobile-bottom-link" onClick={closeMenu}>
-          <Sparkles size={18} aria-hidden="true" />
-          <span>Services</span>
-        </NavLink>
-        <NavLink to="/book" className="mobile-bottom-link" onClick={closeMenu}>
-          <Calendar size={18} aria-hidden="true" />
-          <span>Book</span>
-        </NavLink>
-      </nav>
     </header>
   );
 }

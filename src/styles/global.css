@@ -1252,26 +1252,22 @@ dialog.look-preview-dialog::backdrop {
 }
 
 @media (max-width: 640px) {
-  body {
-    padding-bottom: calc(74px + env(safe-area-inset-bottom));
-  }
-
   .container {
-    width: calc(100% - 1.5rem);
+    width: calc(100% - 1.25rem);
   }
 
   .header-inner {
-    min-height: 62px;
+    min-height: 66px;
     gap: 0.75rem;
   }
 
   .brand-logo {
-    font-size: 1.24rem;
+    font-size: 1.22rem;
     gap: 0.45rem;
   }
 
   .nav-links.is-open {
-    top: 62px;
+    top: 66px;
   }
 
   .nav-links.is-open .nav-link {
@@ -1281,19 +1277,18 @@ dialog.look-preview-dialog::backdrop {
   }
 
   .section {
-    padding-block: 2.35rem;
-  }
-
-  .section-header {
-    margin-bottom: 1.35rem;
+    padding-block: 2.5rem;
   }
 
   .hero {
-    padding-block: 1.25rem 2.25rem;
+    min-height: calc(100dvh - 66px);
+    padding-block: 1rem 2rem;
+    display: flex;
+    align-items: center;
   }
 
   .hero-grid {
-    gap: 1.35rem;
+    gap: 1.25rem;
   }
 
   .hero-media {
@@ -1303,29 +1298,29 @@ dialog.look-preview-dialog::backdrop {
 
   .hero-media img {
     aspect-ratio: 4 / 3;
+    max-height: 36dvh;
   }
 
   .hero-title {
-    font-size: clamp(2rem, 8vw, 2.5rem);
-    margin-bottom: 0.75rem;
+    font-size: clamp(1.9rem, 7.5vw, 2.45rem);
+    margin-bottom: 0.65rem;
   }
 
   .hero-lead {
     font-size: 0.96rem;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.1rem;
   }
 
   .hero-cta-row {
     gap: 0.65rem;
-    margin-bottom: 1.5rem;
+    margin-bottom: 1.25rem;
   }
 
   .hero-stats {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 0.75rem;
-    text-align: center;
-    padding-top: 1.15rem;
+    gap: 0.5rem;
+    padding-top: 1rem;
   }
 
   .hero-stat strong {
@@ -1336,74 +1331,24 @@ dialog.look-preview-dialog::backdrop {
     font-size: 0.76rem;
   }
 
-  /* Horizontal swipeable mood strip & lookbook cards on phone */
   .mood-strip {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    gap: 0.75rem;
-    padding-bottom: 0.35rem;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .mood-strip::-webkit-scrollbar {
-    display: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.65rem;
   }
 
   .mood-pill {
-    flex: 0 0 230px;
-    scroll-snap-align: start;
-    padding: 0.75rem 0.85rem;
+    padding: 0.7rem 0.75rem;
+    gap: 0.55rem;
+  }
+
+  .mood-swatch {
+    width: 28px;
+    height: 28px;
   }
 
   .card-grid {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    gap: 1rem;
-    padding-bottom: 0.5rem;
-    scrollbar-width: none;
-    -webkit-overflow-scrolling: touch;
-  }
-
-  .card-grid::-webkit-scrollbar {
-    display: none;
-  }
-
-  .card-grid > .look-card,
-  .card-grid > .form-card {
-    flex: 0 0 82%;
-    scroll-snap-align: start;
-  }
-
-  .ritual-grid {
-    display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    gap: 1rem;
-    padding-bottom: 0.35rem;
-    scrollbar-width: none;
-  }
-
-  .ritual-grid::-webkit-scrollbar {
-    display: none;
-  }
-
-  .ritual-grid > .ritual-step,
-  .ritual-grid > .quote-card {
-    flex: 0 0 82%;
-    scroll-snap-align: start;
-  }
-
-  .cta-banner {
-    padding: 1.5rem;
-    text-align: center;
-    justify-content: center;
-  }
-
-  .cta-banner .btn {
-    width: 100%;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
   }
 
   .form-card,
@@ -1411,13 +1356,9 @@ dialog.look-preview-dialog::backdrop {
     padding: 1.25rem;
   }
 
-  .site-footer {
-    padding-block: 2.25rem 1.75rem;
-  }
-
   .gallery-fullpage {
-    height: calc(100dvh - 134px);
-    min-height: 480px;
+    height: calc(100dvh - 66px);
+    min-height: 540px;
   }
 
   .gallery-floating-bar {
@@ -1459,46 +1400,14 @@ dialog.look-preview-dialog::backdrop {
     width: 168px;
     height: 108px;
   }
-}
 
-/* Sticky Bottom Phone Navigation Bar */
-.mobile-bottom-nav {
-  display: none;
-}
-
-@media (max-width: 640px) {
-  .mobile-bottom-nav {
-    position: fixed;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    z-index: 90;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    padding: 0.4rem 0.5rem calc(0.45rem + env(safe-area-inset-bottom));
-    background: rgba(250, 247, 244, 0.94);
-    backdrop-filter: blur(14px);
-    border-top: 1px solid var(--border-soft);
-    box-shadow: 0 -6px 20px rgba(45, 38, 34, 0.06);
-  }
-
-  .mobile-bottom-link {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 0.2rem;
-    min-height: 48px;
-    font-size: 0.72rem;
-    font-weight: 600;
-    color: var(--text-muted);
-    border-radius: var(--radius-sm);
-    transition: color 0.15s ease, background-color 0.15s ease;
-  }
-
-  .mobile-bottom-link.active {
-    color: var(--accent-rose-dark);
-    background: var(--accent-rose-soft);
+  .cylinder-hud {
+    bottom: 0.85rem;
+    max-width: calc(100% - 1.5rem);
+    white-space: normal;
+    text-align: center;
+    font-size: 0.76rem;
+    padding: 0.45rem 0.9rem;
   }
 }
 
