@@ -26,7 +26,17 @@ export default function Navbar() {
             width="42"
             height="42"
           />
-          <span style={{ color: '#720d00ff', fontWeight: 'bold', fontFamily: "crusive", }}>Nails by Mayuri</span>
+          <span
+            style={{
+              color: '#720d00',
+              fontFamily: 'var(--font-serif)',
+              fontStyle: 'italic',
+              fontWeight: 600,
+              letterSpacing: '0.02em',
+            }}
+          >
+            Nails by Mayuri
+          </span>
         </Link>
 
         <nav aria-label="Primary">

@@ -19,7 +19,17 @@ export default function Footer() {
                 width="42"
                 height="42"
               />
-              <span style={{ color: '#720d00ff', fontWeight: 'bold', fontFamily: "crusive", }}>Nails by Mayuri</span>
+              <span
+                style={{
+                  color: '#720d00',
+                  fontFamily: 'var(--font-serif)',
+                  fontStyle: 'italic',
+                  fontWeight: 600,
+                  letterSpacing: '0.02em',
+                }}
+              >
+                Nails by Mayuri
+              </span>
             </Link>
             <p style={{ color: 'var(--text-muted)', maxWidth: '38ch', margin: 0 }}>
               A calm, sunlit nail studio dedicated to breathable Japanese gel, editorial nail art, and unhurried self-care.
